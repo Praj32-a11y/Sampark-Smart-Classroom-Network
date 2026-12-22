@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sampark smart classroom network performance monitoring system">
+  <title>Sampark – Smart Classroom Network Performance Monitoring</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#landing" aria-label="Sampark home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="5"/><circle cx="10" cy="13" r="4"/><circle cx="38" cy="13" r="4"/><circle cx="10" cy="36" r="4"/><circle cx="38" cy="36" r="4"/><path d="M14 15l6 6M34 15l-6 6M14 34l6-6M34 34l-6-6"/></svg>
+      </span>
+      <span><strong>Sampark</strong><small>Smart classroom network</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="#landing">Home</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#communication">Communication</a>
+      <a href="#experiments">Experiments</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="landing" class="hero">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Computer Networks Project</p>
+        <h1>Connecting Classrooms.<br><span>Measuring Performance.</span></h1>
+        <p class="hero-description">Sampark tests classroom client-server communication and evaluates real, recorded network performance using Python sockets, Flask and SQLite.</p>
+        <div class="hero-actions">
+          <button class="button primary" data-scroll="#dashboard">Explore Sampark</button>
+          <button class="button secondary" data-scroll="#how-it-works">How It Works</button>
+        </div>
+        <div class="hero-badges">
+          <span>TCP &amp; UDP</span><span>Concurrent clients</span><span>Measured metrics</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section intro-section">
+      <div class="section-heading">
+        <p class="eyebrow">Simple by design</p>
+        <h2>One local network. Five measurable questions.</h2>
+        <p>Run controlled local experiments and inspect the observations behind every result.</p>
+      </div>
+      <div class="metric-explanation-grid">
+        <article><span>01</span><h3>Response time</h3><p>Mean time for successful application responses.</p></article>
+        <article><span>02</span><h3>Throughput</h3><p>Application payload delivered per user.</p></article>
+        <article><span>03</span><h3>Delivery ratio</h3><p>Valid packets or acknowledgements received.</p></article>
+        <article><span>04</span><h3>Supported users</h3><p>Highest concurrency level that meets thresholds.</p></article>
+        <article><span>05</span><h3>Service success</h3><p>Valid application responses over total requests.</p></article>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section dashboard-section">
+      <div class="section-heading split-heading">
+        <div><p class="eyebrow">Live overview</p><h2>Dashboard</h2></div>
+        <div class="status-pill" id="backendStatus"><span></span> Checking backend…</div>
+      </div>
+      <div class="dashboard-grid">
+        <article class="summary-card">
+          <p>Latest experiment</p><strong id="latestStatus">Not tested yet</strong>
+          <small id="latestTimestamp">Run an experiment to begin</small>
+        </article>
+        <article class="summary-card">
+          <p>Clients tested</p><strong id="clientCountSummary">—</strong>
+          <small>Configured concurrent users</small>
+        </article>
+        <article class="summary-card">
+          <p>Saved experiments</p><strong id="experimentCount">0</strong>
+          <small>Recorded in SQLite</small>
+        </article>
+      </div>
+      <div class="metric-card-grid">
+        <article class="metric-card"><span class="metric-icon">RT</span><p>Average response time</p><strong id="dashResponse">Not tested yet</strong><small>Mean of successful requests</small></article>
+        <article class="metric-card"><span class="metric-icon">TP</span><p>Throughput per user</p><strong id="dashThroughput">Not tested yet</strong><small>Application payload throughput</small></article>
+        <article class="metric-card"><span class="metric-icon">PD</span><p>Packet delivery ratio</p><strong id="dashDelivery">Not tested yet</strong><small>Valid packets/messages received</small></article>
+        <article class="metric-card"><span class="metric-icon">MU</span><p>Maximum users</p><strong id="dashUsers">Not tested yet</strong><small>Highest passing concurrency level</small></article>
+        <article class="metric-card"><span class="metric-icon">SS</span><p>Service success rate</p><strong id="dashSuccess">Not tested yet</strong><small>Valid responses / total requests</small></article>
+      </div>
+      <div class="recent-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Recent activity</p><h3>Experiment history</h3></div><button class="text-button" data-scroll="#experiments">Run a test</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Protocol</th><th>Clients</th><th>Traffic</th><th>Status</th></tr></thead><tbody id="recentExperimentRows"><tr><td colspan="5" class="empty-state">No experiments have been run yet.</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section architecture-section">
+      <div class="section-heading"><p class="eyebrow">Network architecture</p><h2>A simple classroom star topology</h2><p>Wired devices use the switch; wireless devices use the access point. The central server handles application requests.</p></div>
+      <div class="architecture-layout">
+        <div class="topology-card">
+          <svg class="topology" viewBox="0 0 760 430" role="img" aria-label="Star topology with teacher, students, switch, access point and central server">
+            <g class="topology-lines">
+              <path d="M170 115H350"/><path d="M170 205H350"/><path d="M170 295H350"/><path d="M170 375H350"/>
+              <path d="M410 115H590"/><path d="M410 205H590"/><path d="M410 295H590"/><path d="M410 375H590"/>
+              <path d="M380 115V375"/>
+            </g>
+            <g class="topology-node"><rect x="45" y="70" width="125" height="90"/><text x="108" y="107">Teacher</text><text x="108" y="132">192.168.1.2</text></g>
+            <g class="topology-node"><rect x="45" y="160" width="125" height="90"/><text x="108" y="197">Student 1</text><text x="108" y="222">192.168.1.10</text></g>
+            <g class="topology-node"><rect x="45" y="250" width="125" height="90"/><text x="108" y="287">Student 2</text><text x="108" y="312">192.168.1.11</text></g>
+            <g class="topology-node"><rect x="45" y="340" width="125" height="70"/><text x="108" y="370">Other devices</text></g>
+            <g class="topology-core"><rect x="350" y="155" width="60" height="220"/><text x="380" y="205" transform="rotate(-90 380 205)">Switch / AP</text></g>
+            <g class="topology-server"><rect x="590" y="155" width="125" height="120"/><text x="652" y="195">Central</text><text x="652" y="220">Server</text><text x="652" y="247">192.168.1.1</text></g>
+          </svg>
+        </div>
+        <aside class="address-card">
+          <h3>Proposed IPv4 addressing plan</h3>
+          <p>This is an illustrative plan, not automatically assigned physical addresses.</p>
+          <dl><div><dt>Server</dt><dd>192.168.1.1</dd></div><div><dt>Teacher</dt><dd>192.168.1.2</dd></div><div><dt>Students</dt><dd>192.168.1.10 onward</dd></div><div><dt>Subnet mask</dt><dd>255.255.255.0</dd></div></dl>
+          <p class="note">A router is only needed when communication crosses to another network.</p>
+        </aside>
+      </div>
+      <div class="flow-strip"><span>1. Device sends request</span><span>2. Switch / AP forwards it</span><span>3. Server processes request</span><span>4. Response returns</span></div>
+    </section>
+
+    <section id="communication" class="section communication-section">
+      <div class="section-heading"><p class="eyebrow">Communication demo</p><h2>Send a real request to the Flask server</h2><p>Browser-to-Flask communication uses HTTP over TCP. The local socket test also demonstrates raw TCP or UDP.</p></div>
+      <div class="communication-grid">
+        <article class="panel">
+          <h3>Classroom message</h3>
+          <form id="messageForm">
+            <label for="displayName">Display name</label><input id="displayName" maxlength="50" placeholder="e.g. Teacher">
+            <label for="classroomMessage">Message / request</label><textarea id="classroomMessage" maxlength="500" rows="4" placeholder="Type a classroom request"></textarea>
+            <button class="button primary" type="submit">Send HTTP Request</button>
+          </form>
+          <div class="message-log" id="messageLog" aria-live="polite"><p class="empty-state">No messages sent yet.</p></div>
+        </article>
+        <article class="panel">
+          <h3>TCP / UDP socket test</h3>
+          <form id="socketTestForm">
+            <label for="socketProtocol">Transport protocol</label><select id="socketProtocol"><option>TCP</option><option>UDP</option></select>
+            <label for="socketMessage">Message</label><input id="socketMessage" maxlength="1500" placeholder="Local socket request">
+            <button class="button secondary" type="submit">Test socket communication</button>
+          </form>
+          <div class="socket-result" id="socketResult" aria-live="polite"><p class="empty-state">Choose TCP or UDP and send a test message.</p></div>
+          <div class="protocol-note"><p><strong>TCP</strong> is connection-oriented and reliable for classroom messages.</p><p><strong>UDP</strong> is connectionless and useful for datagram delivery tests. Results determine performance; neither protocol is always faster.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section communication-explanation-section">
+      <div class="section-heading">
+        <p class="eyebrow">How communication works</p>
+        <h2>How Communication Works</h2>
+        <p>The browser sends a request, the Python server processes it, and the response is shown with measured communication details.</p>
+      </div>
+      <div class="communication-flow" aria-label="Client to server communication flow">
+        <span>Client</span><b>→</b><span>Request</span><b>→</b><span>Server</span><b>→</b><span>Response</span><b>→</b><span>Client</span>
+      </div>
+      <div class="communication-steps">
+        <article><span>1</span><h3>Client creates a message</h3><p>The student or teacher enters a name and message in the browser.</p></article>
+        <article><span>2</span><h3>Client sends a request</h3><p>HTTP uses a Flask API request. TCP/UDP uses the selected local Python socket.</p></article>
+        <article><span>3</span><h3>Server receives and processes</h3><p>Flask validates and stores the HTTP message. The socket server validates the selected protocol request.</p></article>
+        <article><span>4</span><h3>Server sends a response</h3><p>Flask returns a JSON response. TCP or UDP returns the validated application response.</p></article>
+        <article><span>5</span><h3>Client displays details</h3><p>The browser shows the sent message, response, measured time, timestamp and success or failure status.</p></article>
+      </div>
+      <div class="protocol-comparison">
+        <article><h3>HTTP communication</h3><p>HTTP runs over TCP in this demo. The browser sends a JSON request to Flask and receives a JSON response.</p></article>
+        <article><h3>TCP / UDP socket communication</h3><p>These requests bypass the browser HTTP API and call the Python socket service directly from the Flask backend. TCP is reliable; UDP is connectionless.</p></article>
+      </div>
+    </section>
+
+    <section id="experiments" class="section experiments-section">
+      <div class="section-heading"><p class="eyebrow">Network simulation</p><h2>Run a measured performance experiment</h2><p>All values are measured from real local socket requests. Controlled conditions are intentionally simulated and are not physical network measurements.</p></div>
+      <div class="experiment-layout">
+        <article class="panel experiment-form-panel">
+          <div class="preset-row"><span>Quick presets</span><button type="button" class="preset" data-preset="Normal">Normal traffic</button><button type="button" class="preset" data-preset="Medium">Medium traffic</button><button type="button" class="preset" data-preset="High">High traffic</button><button type="button" class="preset" data-preset="Limited">Limited bandwidth</button></div>
+          <form id="experimentForm">
+            <div class="form-grid">
+              <label>Simulated clients<input id="clientCount" type="number" min="1" max="50" value="5"></label>
+              <label>Requests per client<input id="requestsPerClient" type="number" min="5" max="100" value="10"></label>
+              <label>Payload size<select id="payloadSize"><option value="128">128 bytes</option><option value="512" selected>512 bytes</option><option value="1024">1024 bytes</option><option value="1500">1500 bytes</option></select></label>
+              <label>Traffic condition<select id="trafficCondition"><option>Normal</option><option>Medium</option><option>High</option><option>Limited</option></select></label>
+              <label>Transport protocol<select id="protocol"><option>TCP</option><option>UDP</option></select></label>
+              <label>Controlled packet drop (%)<input id="packetDrop" type="number" min="0" max="20" value="0"></label>
+              <label>Per-packet delay (ms)<input id="delayMs" type="number" min="0" max="100" value="0"></label>
+              <label>Application rate limit (req/s)<input id="rateLimit" type="number" min="0" max="1000" value="0"></label>
+              <label>Maximum average response (ms)<input id="maxResponse" type="number" min="50" max="5000" value="250"></label>
+              <label>Minimum service success (%)<input id="minSuccess" type="number" min="50" max="100" value="95"></label>
+            </div>
+            <div class="form-actions"><button id="runExperiment" class="button primary" type="submit">Run Experiment</button><button id="stopExperiment" class="button danger" type="button" disabled>Stop Experiment</button></div>
+          </form>
+          <div class="progress-panel" id="progressPanel" hidden><div class="progress-label"><span id="experimentStatus">Ready</span><strong id="progressPercent">0%</strong></div><div class="progress-track"><span id="progressBar"></span></div></div>
+        </article>
+        <aside class="panel formula-panel">
+          <h3>How the metrics are calculated</h3>
+          <dl><div><dt>Average response time</dt><dd>Successful response time sum / successful responses</dd></div><div><dt>Throughput per user</dt><dd>Successful payload bytes × 8 / duration / 1,000,000 / users</dd></div><div><dt>Packet delivery ratio</dt><dd>Valid packets or application acknowledgements received / sent × 100</dd></div><div><dt>Maximum users</dt><dd>Highest tested concurrency level meeting both thresholds</dd></div><div><dt>Service success</dt><dd>Valid application responses / total requests × 100</dd></div></dl>
+          <p class="note">No successful responses means average response time is N/A. The service is not claiming physical link capacity.</p>
+        </aside>
+      </div>
+
+      <div class="results-panel panel" id="experimentResults" hidden>
+        <div class="panel-heading"><div><p class="eyebrow">Latest run</p><h3>Measured results</h3></div><span id="resultProtocol"></span></div>
+        <div class="results-grid">
+          <article><p>Average response time</p><strong id="resultResponse">—</strong></article>
+          <article><p>Throughput per user</p><strong id="resultThroughput">—</strong></article>
+          <article><p>Packet delivery ratio</p><strong id="resultDelivery">—</strong></article>
+          <article><p>Maximum users</p><strong id="resultUsers">—</strong></article>
+          <article><p>Service success rate</p><strong id="resultSuccess">—</strong></article>
+        </div>
+        <p id="resultVerification" class="note"></p>
+        <p id="resultNote" class="note"></p>
+      </div>
+
+      <div class="charts-grid">
+        <article class="panel chart-card"><h3>Users vs average response time</h3><canvas id="responseChart"></canvas><p class="chart-empty" id="responseChartEmpty">No saved experiment data yet.</p></article>
+        <article class="panel chart-card"><h3>Users vs throughput per user</h3><canvas id="throughputChart"></canvas><p class="chart-empty" id="throughputChartEmpty">No saved experiment data yet.</p></article>
+        <article class="panel chart-card"><h3>Users vs packet delivery ratio</h3><canvas id="deliveryChart"></canvas><p class="chart-empty" id="deliveryChartEmpty">No saved experiment data yet.</p></article>
+        <article class="panel chart-card"><h3>Users vs service success</h3><canvas id="successChart"></canvas><p class="chart-empty" id="successChartEmpty">No saved experiment data yet.</p></article>
+        <article class="panel chart-card chart-wide"><h3>TCP vs UDP comparison</h3><canvas id="protocolChart"></canvas><p class="chart-empty" id="protocolChartEmpty">Run both TCP and UDP experiments to compare.</p></article>
+      </div>
+
+      <div class="panel history-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Saved observations</p><h3>Experiment results table</h3></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Date / time</th><th>Protocol</th><th>Clients</th><th>Traffic</th><th>Avg response</th><th>Throughput/user</th><th>Delivery</th><th>Success</th><th>Status</th></tr></thead><tbody id="historyTableRows"><tr><td colspan="9" class="empty-state">No experiments have been saved yet.</td></tr></tbody></table></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div><strong>Sampark</strong><span>Smart Classroom Network Performance Monitoring System</span></div><p>Computer Networks subject project · Connecting Classrooms. Measuring Performance.</p></footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
